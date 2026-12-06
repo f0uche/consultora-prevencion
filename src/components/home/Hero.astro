@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import heroImg from '../../assets/images/hero.jpg';
+
+const metrics = [
+  {
+    prefix: '',
+    target: 100,
+    suffix: '%',
+    initialDisplay: '0%',
+    finalDisplay: '100%',
+    label: 'Cumplimiento normativo en Ley 16.744 y Decreto Supremo N° 44.',
+  },
+  {
+    prefix: '+',
+    target: 150,
+    suffix: '',
+    initialDisplay: '+0',
+    finalDisplay: '+150',
+    label: 'Empresas asesoradas en industria, construcción, logística y servicios.',
+  },
+  {
+    prefix: '',
+    target: 24,
+    suffix: '/7',
+    initialDisplay: '0/7',
+    finalDisplay: '24/7',
+    label: 'Soporte técnico y acompañamiento ante fiscalizaciones de DT y SEREMI.',
+  },
+  {
+    prefix: '-',
+    target: 40,
+    suffix: '%',
+    initialDisplay: '0%',
+    finalDisplay: '-40%',
+    label: 'Reducción promedio en incidentes y días perdidos por siniestralidad.',
+  },
+];
+---
+
+<!-- Portada con imagen de fondo completa -->
+<section id="inicio" class="relative flex min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] w-full items-end overflow-hidden bg-slate-950 pt-32 pb-16 sm:pb-20">
+  <Image
+    src={heroImg}
+    alt="Consultora de Prevención de Riesgos - Asesoría corporativa"
+    width={1280}
+    format="webp"
+    quality={80}
+    loading="eager"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <!-- Título serif editorial a la izquierda -->
+      <div class="min-w-0 lg:col-span-7">
+        <h1 class="font-serif break-words text-5xl font-normal leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Prevención de riesgos que protege a tu equipo y la continuidad de tu empresa
+        </h1>
+      </div>
+
+      <!-- Bajada y acciones a la derecha -->
+      <div class="min-w-0 lg:col-span-5">
+        <p class="text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-100">
+          Soluciones técnicas en Seguridad y Salud en el Trabajo para cumplir la normativa vigente y operar sin interrupciones en todo Chile.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="#cotizar"
+            class="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-white px-6 py-3 text-sm sm:text-base font-medium text-slate-950 transition-colors duration-300 hover:bg-blue-50"
+          >
+            <span>Solicitar cotización</span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-navy text-white transition-transform duration-300 group-hover:translate-x-0.5">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            href="https://wa.me/56987654321"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/40 bg-slate-950/60 px-6 py-3 text-sm sm:text-base font-medium text-white transition-colors duration-300 hover:border-white hover:bg-slate-950/80"
+          >
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Introducción editorial y 4 tarjetas de métricas con contador animado -->
+<section id="metricas-intro" class="bg-surface-canvas py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <h2
+      data-word-reveal
+      class="font-serif max-w-5xl break-words text-4xl font-normal leading-[1.1] tracking-tight text-slate-950 sm:text-5xl"
+    >
+      Acompañamos a empresas a <span class="italic text-brand-blue">cumplir con la normativa laboral vigente,</span> reducir su tasa de siniestralidad y construir operaciones seguras y sostenibles.
+    </h2>
+
+    <div id="metrics-grid" class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {metrics.map((metric) => (
+        <div class="min-w-0 rounded-xl border border-slate-200/80 bg-white p-7 transition-colors duration-300 hover:border-brand-blue/30">
+          <p
+            data-counter
+            data-target={metric.target}
+            data-prefix={metric.prefix}
+            data-suffix={metric.suffix}
+            class="tabular-nums text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl"
+          >
+            {metric.finalDisplay}
+          </p>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
+            {metric.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const grid = document.getElementById('metrics-grid');
+    if (!grid) return;
+
+    const counters = Array.from(grid.querySelectorAll('[data-counter]'));
+    if (counters.length === 0) return;
+
+    const formatValue = (value, prefix, suffix) => {
+      if (value === 0 && prefix === '-') return `0${suffix}`;
+      return `${prefix}${value}${suffix}`;
+    };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      counters.forEach((el) => {
+        const target = Number(el.getAttribute('data-target') || 0);
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        el.textContent = formatValue(target, prefix, suffix);
+      });
+      return;
+    }
+
+    // Inicializar en cero antes de entrar al viewport
+    counters.forEach((el) => {
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      el.textContent = formatValue(0, prefix, suffix);
+    });
+
+    const animateCounters = () => {
+      const duration = 1500;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        counters.forEach((el) => {
+          const target = Number(el.getAttribute('data-target') || 0);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          const current = Math.round(target * eased);
+          el.textContent = formatValue(current, prefix, suffix);
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      animateCounters();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            obs.unobserve(entry.target);
+            animateCounters();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(grid);
+  })();
+</script>

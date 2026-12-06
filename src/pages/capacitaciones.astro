@@ -1,0 +1,179 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import QuickQuoteSection from '../components/home/QuickQuoteSection.astro';
+
+const modalities = [
+  {
+    code: '01',
+    title: 'Presencial en Planta o Faena',
+    description: 'Instrucción práctica en tus instalaciones utilizando equipos reales y escenarios propios de tu operación.',
+  },
+  {
+    code: '02',
+    title: 'Online Sincrónico en Vivo',
+    description: 'Sesiones interactivas por videollamada con evaluación en línea y registro de asistencia digital.',
+  },
+  {
+    code: '03',
+    title: 'Programas a Medida',
+    description: 'Mallas formativas adaptadas a tus procedimientos internos, riesgos críticos y exigencias de mandantes.',
+  },
+];
+
+const courses = [
+  {
+    tag: 'Teórico - Práctico · Presencial',
+    title: 'Uso y Manejo de Extintores',
+    description:
+      'Entrenamiento práctico en identificación de tipos de fuego, selección de agentes extintores y control inicial de amagos de incendio.',
+    topics: [
+      'Clasificación de fuegos y agentes extintores',
+      'Técnica segura de aproximación y descarga',
+      'Práctica controlada en terreno y certificado',
+    ],
+  },
+  {
+    tag: 'Riesgo Crítico · Normativo',
+    title: 'Trabajo Seguro en Altura Física',
+    description:
+      'Formación técnica para tareas sobre 1,8 metros: inspección de arnés, puntos de anclaje, líneas de vida y prevención de caídas.',
+    topics: [
+      'Inspección previa de EPP contra caídas',
+      'Cálculo de distancia de caída y anclajes',
+      'Procedimientos de rescate básico y permisos',
+    ],
+  },
+  {
+    tag: 'Emergencias · Brigadas',
+    title: 'Primeros Auxilios y RCP Básico',
+    description:
+      'Capacitación orientada a responder oportunamente ante lesiones, desmayos, hemorragias y paro cardiorrespiratorio mientras llega apoyo médico.',
+    topics: [
+      'Evaluación primaria del trabajador lesionado',
+      'Maniobra de RCP y control de hemorragias',
+      'Protocolo de activación de emergencia laboral',
+    ],
+  },
+  {
+    tag: 'Ley 16.744 · DS 44',
+    title: 'Obligación de Informar (ODI) e Inducción',
+    description:
+      'Inducción legal obligatoria para trabajadores nuevos o cambios de puesto sobre riesgos inherentes, medidas preventivas y uso correcto de EPP.',
+    topics: [
+      'Riesgos específicos por puesto de trabajo',
+      'Medidas de control y procedimientos seguros',
+      'Registro documental firmado para fiscalización',
+    ],
+  },
+];
+---
+
+<MainLayout
+  title="Capacitaciones | Consultora de Prevención de Riesgos"
+  description="Cursos prácticos en uso y manejo de extintores, trabajo en altura, primeros auxilios y obligación de informar (ODI) para empresas en Chile."
+>
+  <!-- Encabezado asimétrico -->
+  <section class="border-b border-slate-200 bg-white pt-32 pb-20 lg:pt-36 lg:pb-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div class="min-w-0 lg:col-span-7">
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-surface-canvas px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+            Capacitaciones
+          </span>
+          <h1 class="font-serif mt-4 break-words text-4xl font-normal leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+            Capacitaciones Técnicas <span class="italic text-brand-blue">orientadas a la práctica</span>
+          </h1>
+          <p class="mt-5 max-w-2xl text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-600">
+            Cursos prácticos en uso y manejo de extintores, trabajo en altura, primeros auxilios y obligación de informar, con respaldo documental listo para auditoría.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="/contacto"
+              class="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-brand-navy px-6 py-3 text-sm sm:text-base font-medium text-white transition-all duration-300 hover:bg-brand-blue"
+            >
+              Solicitar cotización
+            </a>
+            <a
+              href="https://wa.me/56987654321"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm sm:text-base font-medium text-slate-800 transition-all duration-300 hover:border-slate-950"
+            >
+              Hablar por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="min-w-0 lg:col-span-5">
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50/70">
+            {modalities.map((mode) => (
+              <div class="p-6 transition-colors duration-300 hover:bg-white">
+                <div class="flex items-center gap-3">
+                  <span class="text-sm font-semibold text-brand-blue">{mode.code}</span>
+                  <h2 class="text-base sm:text-lg font-semibold text-slate-950">{mode.title}</h2>
+                </div>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-slate-600">
+                  {mode.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programas de capacitación (grilla 2 columnas amplia) -->
+  <section class="border-b border-slate-200/80 bg-surface-canvas py-20 lg:py-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+          Programas
+        </span>
+        <h2 class="font-serif mt-4 text-4xl font-normal leading-[1.1] tracking-tight text-slate-950 sm:text-5xl">
+          Cursos y talleres <span class="italic text-brand-blue">para tu equipo</span>
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {courses.map((course) => (
+          <article class="group flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:border-slate-300">
+            <div>
+              <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-blue">
+                {course.tag}
+              </span>
+
+              <h3 class="mt-5 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
+                {course.title}
+              </h3>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+                {course.description}
+              </p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-sm sm:text-base text-slate-700">
+                {course.topics.map((topic) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue" aria-hidden="true"></span>
+                    <span>{topic}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <a
+                href="/contacto"
+                class="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm sm:text-base font-medium text-white transition-all duration-300 hover:bg-brand-blue"
+              >
+                Cotizar
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de cotización rápida como cierre -->
+  <QuickQuoteSection />
+</MainLayout>

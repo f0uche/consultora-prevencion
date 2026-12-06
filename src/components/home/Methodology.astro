@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import enfoque2Img from '../../assets/images/enfoque-2.jpg';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Diagnóstico en terreno',
+    description:
+      'Levantamos la brecha normativa actual, condiciones físicas y documentación existente.',
+    icon: 'search',
+  },
+  {
+    number: '02',
+    title: 'Implementación a medida',
+    description:
+      'Desarrollamos matrices IPER, reglamentos, protocolos MINSAL y gestión con tu mutualidad.',
+    icon: 'layers',
+  },
+  {
+    number: '03',
+    title: 'Seguimiento y respaldo',
+    description:
+      'Realizamos visitas periódicas, medimos indicadores y te acompañamos frente a fiscalizaciones.',
+    icon: 'chart',
+  },
+];
+---
+
+<!-- Sección unificada: Enfoque y Metodología -->
+<section id="metodologia" class="bg-surface-canvas py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Encabezado centrado -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+        Enfoque y Metodología
+      </span>
+      <h2
+        data-word-reveal
+        class="font-serif mt-4 text-4xl font-normal leading-[1.1] tracking-tight text-slate-950 sm:text-5xl"
+      >
+        Transformamos la exigencia legal <span class="italic text-blue-700">en una ventaja operativa</span>
+      </h2>
+      <p
+        data-word-reveal
+        class="mx-auto mt-5 max-w-2xl text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-600"
+      >
+        No entregamos carpetas genéricas. Diseñamos programas prácticos ajustados a tu dotación y riesgo real mediante un proceso claro en tres etapas.
+      </p>
+    </div>
+
+    <!-- Contenido en 2 columnas: fotografía vertical a la izquierda + 3 tarjetas numeradas a la derecha -->
+    <div class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+      <!-- Foto vertical en terreno -->
+      <div class="min-w-0 lg:col-span-5">
+        <div
+          style="transition-delay: 0ms"
+          class="reveal-card group relative aspect-[4/3] h-full w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-900 lg:aspect-auto lg:min-h-[440px]"
+        >
+          <Image
+            src={enfoque2Img}
+            alt="Trabajo colaborativo de prevención de riesgos en terreno"
+            width={600}
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+      </div>
+
+      <!-- 3 tarjetas numeradas -->
+      <div class="flex min-w-0 flex-col justify-between gap-4 lg:col-span-7">
+        {steps.map((step, index) => (
+          <article
+            style={`transition-delay: ${(index + 1) * 100}ms`}
+            class="reveal-card group flex min-w-0 flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-7 hover:border-brand-blue/30"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-blue transition-colors duration-300 group-hover:bg-brand-blue group-hover:text-white">
+                {step.icon === 'search' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                )}
+                {step.icon === 'layers' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m12 2 10 5-10 5L2 7l10-5z" />
+                    <path d="m2 17 10 5 10-5" />
+                    <path d="m2 12 10 5 10-5" />
+                  </svg>
+                )}
+                {step.icon === 'chart' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                  </svg>
+                )}
+              </span>
+
+              <span class="text-sm font-semibold tracking-widest text-slate-500">
+                {step.number}
+              </span>
+            </div>
+
+            <div class="mt-4">
+              <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-950">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-sm sm:text-base leading-relaxed text-slate-600">
+                {step.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

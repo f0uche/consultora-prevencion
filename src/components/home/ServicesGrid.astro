@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import solucionImg from '../../assets/images/solucion.jpg';
+
+const solutions = [
+  {
+    ctaValue: 'Asesoría Mensual SST (DS 44)',
+    title: 'Asesoría Mensual SST',
+    description:
+      'Gestión preventiva continua en terreno, visitas programadas y administración completa de tu Sistema de Gestión (DS 44).',
+    icon: 'shield',
+  },
+  {
+    ctaValue: 'Protocolos MINSAL (TMERT, PREXOR, CEAL-SM)',
+    title: 'Protocolos MINSAL',
+    description:
+      'Implementación, evaluación y seguimiento de TMERT, PREXOR, CEAL-SM (riesgo psicosocial), PLANESI y radiación UV.',
+    icon: 'clipboard',
+  },
+  {
+    ctaValue: 'Planes de Emergencia y Simulacros',
+    title: 'Planes de Emergencia',
+    description:
+      'Diseño de planes de evacuación, mapas de riesgo, conformación de brigadas y ejecución de simulacros.',
+    icon: 'map',
+  },
+  {
+    ctaValue: 'Capacitaciones Técnicas',
+    title: 'Capacitaciones Técnicas',
+    description:
+      'Cursos prácticos en uso y manejo de extintores, trabajo en altura, primeros auxilios y obligación de informar.',
+    icon: 'cap',
+  },
+];
+---
+
+<section id="servicios" class="bg-surface-canvas py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Encabezado centrado -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+        Servicios
+      </span>
+      <h2
+        data-word-reveal
+        class="font-serif mt-4 text-4xl font-normal leading-[1.1] tracking-tight text-slate-950 sm:text-5xl"
+      >
+        Nuestras <span class="italic text-brand-blue">Soluciones</span>
+      </h2>
+      <p class="mt-4 text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-600">
+        Programas preventivos diseñados para cumplir la normativa vigente y proteger la continuidad operativa de tu empresa.
+      </p>
+    </div>
+
+    <!-- Bento Grid: 2x2 tarjetas blancas a la izquierda + tarjeta fotográfica vertical a la derecha -->
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8">
+        {solutions.map((item, index) => (
+          <article
+            style={`transition-delay: ${index * 100}ms`}
+            class="reveal-card group flex min-w-0 flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-8 hover:border-brand-blue/30"
+          >
+            <div>
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-brand-blue transition-colors duration-300 group-hover:bg-brand-blue group-hover:text-white">
+                {item.icon === 'shield' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                )}
+                {item.icon === 'clipboard' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="8" y="2" width="8" height="4" rx="1" />
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <path d="M9 12h6" />
+                    <path d="M9 16h4" />
+                  </svg>
+                )}
+                {item.icon === 'map' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4" />
+                    <path d="m16.2 7.8 2.9-2.9" />
+                    <path d="M18 12h4" />
+                    <path d="M12 18v4" />
+                    <path d="m4.9 19.1 2.9-2.9" />
+                    <path d="M2 12h4" />
+                    <path d="m4.9 4.9 2.9 2.9" />
+                    <circle cx="12" cy="12" r="4" />
+                  </svg>
+                )}
+                {item.icon === 'cap' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                )}
+              </span>
+
+              <h3 class="mt-5 text-lg sm:text-xl font-semibold tracking-tight text-slate-950">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+                {item.description}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-2">
+              <a
+                href="#cotizar"
+                data-service-cta={item.ctaValue}
+                class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-brand-blue transition-colors duration-300 hover:text-brand-navy"
+              >
+                Cotizar
+                <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Tarjeta vertical con foto solucion.jpg -->
+      <article
+        style="transition-delay: 400ms"
+        class="reveal-card group relative flex min-h-[360px] min-w-0 flex-col justify-end overflow-hidden rounded-xl border border-slate-200/80 bg-slate-900 p-8 text-white lg:col-span-4 lg:min-h-full"
+      >
+        <Image
+          src={solucionImg}
+          alt="Soluciones integrales de prevención de riesgos para empresas"
+          width={600}
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10">
+          <p class="text-sm sm:text-base font-medium leading-relaxed text-slate-100">
+            Cobertura técnica integral para cada etapa de tu empresa
+          </p>
+          <a
+            href="/servicios"
+            class="mt-5 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm sm:text-base font-medium text-slate-950 transition-colors duration-300 hover:bg-blue-50"
+          >
+            <span>Ver todos los servicios</span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-navy text-white transition-transform duration-300 group-hover:translate-x-0.5">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import ServicesGrid from '../components/home/ServicesGrid.astro';
+import CaseStudies from '../components/home/CaseStudies.astro';
+import TrustAndTestimonials from '../components/home/TrustAndTestimonials.astro';
+import Methodology from '../components/home/Methodology.astro';
+import BackingEntities from '../components/home/BackingEntities.astro';
+import QuickQuoteSection from '../components/home/QuickQuoteSection.astro';
+---
+
+<MainLayout
+  title="Consultora de Prevención de Riesgos"
+  description="Acompañamos a empresas a cumplir con la Ley 16.744, Decreto Supremo N° 44 y Protocolos MINSAL, reduciendo su siniestralidad."
+  heroOverlay={true}
+>
+  <Hero />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-hidden="true">
+    <hr class="border-0 h-px bg-slate-300/60" />
+  </div>
+
+  <ServicesGrid />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-hidden="true">
+    <hr class="border-0 h-px bg-slate-300/60" />
+  </div>
+
+  <CaseStudies />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-hidden="true">
+    <hr class="border-0 h-px bg-slate-300/60" />
+  </div>
+
+  <TrustAndTestimonials />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-hidden="true">
+    <hr class="border-0 h-px bg-slate-300/60" />
+  </div>
+
+  <Methodology />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-hidden="true">
+    <hr class="border-0 h-px bg-slate-300/60" />
+  </div>
+
+  <BackingEntities />
+
+  <QuickQuoteSection />
+</MainLayout>

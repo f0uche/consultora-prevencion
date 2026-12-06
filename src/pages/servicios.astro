@@ -1,0 +1,52 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ServicesGrid from '../components/home/ServicesGrid.astro';
+import Methodology from '../components/home/Methodology.astro';
+---
+
+<MainLayout
+  title="Servicios | Consultora de Prevención de Riesgos"
+  description="Servicios de Asesoría Mensual SST (DS 44), Protocolos MINSAL, Planes de Emergencia, Capacitaciones y Auditorías en terreno en Chile."
+>
+  <!-- Encabezado luminoso -->
+  <section class="border-b border-slate-200/80 bg-white pt-32 pb-20 lg:pt-36 lg:pb-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="min-w-0 lg:col-span-8">
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-surface-canvas px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+            Servicios
+          </span>
+          <h1 class="font-serif mt-4 break-words text-4xl font-normal leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+            Soluciones preventivas <span class="italic text-brand-blue">ajustadas a tu rubro</span>
+          </h1>
+          <p class="mt-5 max-w-2xl text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-600">
+            Implementamos el Decreto Supremo N° 44, protocolos MINSAL, planes de emergencia y gestión de contratistas para proteger a tu equipo y asegurar cumplimiento normativo.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
+          <a
+            href="/contacto"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm sm:text-base font-medium text-white transition-all duration-300 hover:bg-brand-blue"
+          >
+            Solicitar cotización
+          </a>
+          <a
+            href="https://wa.me/56987654321"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm sm:text-base font-medium text-slate-800 transition-all duration-300 hover:border-slate-950"
+          >
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid de Servicios -->
+  <ServicesGrid />
+
+  <!-- Metodología horizontal -->
+  <Methodology />
+</MainLayout>

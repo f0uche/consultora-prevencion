@@ -1,0 +1,80 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import QuickQuoteSection from '../components/home/QuickQuoteSection.astro';
+
+const faqs = [
+  {
+    question: '¿En cuánto tiempo implementan el Decreto Supremo N° 44?',
+    answer:
+      'Iniciamos con un diagnóstico en terreno durante la primera semana y establecemos un cronograma por etapas según la dotación y nivel de riesgo de tu empresa.',
+  },
+  {
+    question: '¿Trabajan con cualquier organismo administrador (ACHS, Mutual, IST, ISL)?',
+    answer:
+      'Sí. Coordinamos evaluaciones, protocolos MINSAL y seguimiento de requerimientos con ACHS, Mutual de Seguridad, IST e ISL según la afiliación de tu empresa.',
+  },
+  {
+    question: '¿Atienden solo en Santiago o también en otras regiones?',
+    answer:
+      'Realizamos asesoría presencial en la Región Metropolitana, Valparaíso y Biobío, además de cobertura y visitas programadas en todo Chile.',
+  },
+];
+---
+
+<MainLayout
+  title="Contacto | Consultora de Prevención de Riesgos"
+  description="Solicita una evaluación inicial y cotiza asesoría en prevención de riesgos laborales, DS 44 y protocolos MINSAL para tu empresa en Chile."
+>
+  <!-- Encabezado luminoso -->
+  <section class="border-b border-slate-200/80 bg-white pt-32 pb-20 lg:pt-36 lg:pb-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <span class="inline-flex items-center rounded-full border border-slate-200 bg-surface-canvas px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+        Contacto
+      </span>
+      <h1 class="font-serif mt-4 max-w-4xl break-words text-4xl font-normal leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+        Conversemos sobre la prevención <span class="italic text-brand-blue">en tu empresa</span>
+      </h1>
+      <p class="mt-5 max-w-2xl text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-600">
+        Solicita una evaluación inicial y recibe una propuesta ajustada a tu rubro, dotación y exigencias normativas vigentes.
+      </p>
+    </div>
+  </section>
+
+  <!-- Formulario de cotización rápida -->
+  <QuickQuoteSection />
+
+  <!-- Preguntas frecuentes -->
+  <section class="border-t border-slate-200 bg-white py-20 lg:py-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-surface-canvas px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+            Preguntas frecuentes
+          </span>
+          <h2 class="font-serif mt-4 text-4xl font-normal leading-[1.1] tracking-tight text-slate-950 sm:text-5xl">
+            Dudas habituales <span class="italic text-brand-blue">sobre nuestra asesoría</span>
+          </h2>
+          <div class="mt-7">
+            <a
+              href="https://wa.me/56987654321"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm sm:text-base font-medium text-slate-900 transition-all duration-300 hover:border-slate-950"
+            >
+              Hablar por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50/50 lg:col-span-7">
+          {faqs.map((faq) => (
+            <div class="p-8 transition-colors duration-300 hover:bg-white">
+              <h3 class="text-lg font-semibold text-slate-950">{faq.question}</h3>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

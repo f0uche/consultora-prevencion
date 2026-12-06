@@ -1,0 +1,340 @@
+---
+import { Image } from 'astro:assets';
+import ctaBannerImg from '../../assets/images/cta-banner.jpg';
+
+const serviceOptions = [
+  'Asesoría Mensual SST (DS 44)',
+  'Protocolos MINSAL (TMERT, PREXOR, CEAL-SM)',
+  'Planes de Emergencia y Simulacros',
+  'Capacitaciones Técnicas',
+  'Auditorías y Diagnóstico SST',
+  'Gestión de Contratistas (DS 76)',
+];
+---
+
+<section id="cotizar" class="relative w-full overflow-hidden bg-slate-950 py-20 lg:py-28">
+  <Image
+    src={ctaBannerImg}
+    alt="Equipo de Consultora de Prevención de Riesgos en reunión"
+    width={1440}
+    format="webp"
+    quality={80}
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/65 to-slate-950/55"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+      <!-- Left info -->
+      <div class="min-w-0 lg:col-span-5">
+        <span class="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white">
+          Cotización Rápida
+        </span>
+        <h2 class="font-serif mt-4 break-words text-4xl font-normal leading-[1.1] tracking-tight text-white sm:text-5xl">
+          Solicita una propuesta <span class="italic text-sky-300">a la medida de tu empresa</span>
+        </h2>
+        <p class="mt-5 text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-200">
+          Cuéntanos sobre tu rubro, dotación y requerimientos normativos. Un especialista te responderá en menos de 24 horas hábiles.
+        </p>
+
+        <div class="mt-8 space-y-6 rounded-2xl bg-slate-950/45 backdrop-blur-md border border-white/20 p-6 sm:p-8 text-white shadow-2xl">
+          <div class="flex items-start gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-sky-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-200">Atención directa</p>
+              <p class="mt-1 text-sm sm:text-base font-semibold text-white break-words">+56 2 0000 0000 · +56 9 0000 0000</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-sky-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-200">Correo comercial</p>
+              <p class="mt-1 text-sm sm:text-base font-semibold text-white break-all">contacto@consultoraprevencion.cl</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-sky-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-200">Cobertura</p>
+              <p class="mt-1 text-sm sm:text-base text-slate-100 leading-relaxed">Región Metropolitana, Valparaíso, Biobío y cobertura en todo Chile.</p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/15 pt-5">
+            <a
+              href="https://wa.me/56987654321"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm sm:text-base font-semibold text-slate-950 transition-colors duration-300 hover:bg-slate-100"
+            >
+              Hablar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Web3Forms Form -->
+      <div class="min-w-0 lg:col-span-7">
+        <form
+          id="quote-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="rounded-2xl bg-white/92 backdrop-blur-md border border-white/40 p-6 sm:p-8 lg:p-10 shadow-2xl"
+        >
+          <!-- Web3Forms configuration -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="Nueva solicitud de cotización - Sitio Web" />
+          <input type="hidden" name="from_name" value="Formulario Web Consultora de Prevención de Riesgos" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+          <div class="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="nombre" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Nombre completo <span class="text-brand-blue">*</span>
+              </label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                placeholder="Ej. Carolina Muñoz"
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-500 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              />
+            </div>
+
+            <div class="min-w-0">
+              <label for="empresa" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Empresa / Razón Social <span class="text-brand-blue">*</span>
+              </label>
+              <input
+                type="text"
+                id="empresa"
+                name="empresa"
+                required
+                placeholder="Ej. Maestranza Sur SpA"
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-500 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              />
+            </div>
+
+            <div class="min-w-0">
+              <label for="email" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Correo corporativo <span class="text-brand-blue">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="nombre@empresa.cl"
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-500 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              />
+            </div>
+
+            <div class="min-w-0">
+              <label for="telefono" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Teléfono / WhatsApp <span class="text-brand-blue">*</span>
+              </label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                required
+                placeholder="+56 9 XXXX XXXX"
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-500 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              />
+            </div>
+
+            <div class="min-w-0">
+              <label for="servicio" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Servicio requerido <span class="text-brand-blue">*</span>
+              </label>
+              <select
+                id="servicio"
+                name="servicio"
+                required
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              >
+                {serviceOptions.map((option) => (
+                  <option value={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+
+            <div class="min-w-0">
+              <label for="trabajadores" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Dotación aproximada
+              </label>
+              <select
+                id="trabajadores"
+                name="trabajadores"
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              >
+                <option value="1 a 10 trabajadores">1 a 10 trabajadores</option>
+                <option value="11 a 25 trabajadores">11 a 25 trabajadores</option>
+                <option value="26 a 100 trabajadores">26 a 100 trabajadores</option>
+                <option value="Más de 100 trabajadores">Más de 100 trabajadores</option>
+              </select>
+            </div>
+
+            <div class="min-w-0 sm:col-span-2">
+              <label for="mensaje" class="block text-sm sm:text-base font-semibold text-slate-900">
+                Detalle del requerimiento
+              </label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="4"
+                placeholder="Indícanos tu rubro, comuna, mutualidad actual o si tienes una fiscalización próxima..."
+                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-500 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <div
+            id="quote-form-status"
+            role="status"
+            aria-live="polite"
+            class="hidden mt-5 rounded-lg px-4 py-3 text-sm sm:text-base font-medium"
+          ></div>
+
+          <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm sm:text-base text-slate-700">
+              Tus datos son tratados de forma confidencial.
+            </p>
+            <button
+              id="quote-submit-btn"
+              type="submit"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm sm:text-base font-semibold text-white transition-colors duration-300 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950 cursor-pointer"
+            >
+              Enviar solicitud de cotización
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('quote-form');
+    const statusBox = document.getElementById('quote-form-status');
+    const submitBtn = document.getElementById('quote-submit-btn');
+    const serviceSelect = document.getElementById('servicio');
+
+    // Pre-select service when clicking a service card CTA
+    document.querySelectorAll('[data-service-cta]').forEach((cta) => {
+      cta.addEventListener('click', (e) => {
+        const chosen = cta.getAttribute('data-service-cta');
+        if (!chosen || !(serviceSelect instanceof HTMLSelectElement)) return;
+        const match = Array.from(serviceSelect.options).find((opt) =>
+          opt.value.toLowerCase().includes(chosen.toLowerCase().slice(0, 12))
+        );
+        if (match) serviceSelect.value = match.value;
+        const target = document.getElementById('cotizar');
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    if (!(form instanceof HTMLFormElement) || !statusBox || !(submitBtn instanceof HTMLButtonElement)) {
+      return;
+    }
+
+    const showStatus = (message, isSuccess) => {
+      statusBox.textContent = message;
+      statusBox.classList.remove(
+        'hidden',
+        'bg-emerald-50',
+        'text-emerald-800',
+        'border',
+        'border-emerald-200',
+        'bg-amber-50',
+        'text-amber-900',
+        'border-amber-200',
+        'bg-red-50',
+        'text-red-800',
+        'border-red-200'
+      );
+      if (isSuccess) {
+        statusBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+      } else {
+        statusBox.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const accessKey = String(formData.get('access_key') || '');
+
+      if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        showStatus(
+          'Formulario listo para Web3Forms: reemplaza YOUR_WEB3FORMS_ACCESS_KEY en QuickQuoteSection.astro con tu clave real para activar el envío.',
+          false
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Enviando solicitud...';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          showStatus(
+            '¡Solicitud enviada con éxito! Un especialista en prevención de riesgos se pondrá en contacto contigo a la brevedad.',
+            true
+          );
+          form.reset();
+        } else {
+          showStatus(
+            data.message || 'No fue posible enviar el formulario. Por favor intenta nuevamente o contáctanos por WhatsApp.',
+            false
+          );
+        }
+      } catch {
+        showStatus(
+          'Error de conexión al enviar la solicitud. Puedes escribirnos directamente por WhatsApp.',
+          false
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText || 'Enviar solicitud de cotización';
+      }
+    });
+  })();
+</script>

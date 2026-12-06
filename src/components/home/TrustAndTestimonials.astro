@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import cliente1Img from '../../assets/images/cliente-1.jpg';
+import cliente2Img from '../../assets/images/cliente-2.jpg';
+import cliente3Img from '../../assets/images/cliente-3.jpg';
+
+const testimonials = [
+  {
+    quote:
+      'Ordenaron toda nuestra documentación del DS 44 en tiempo récord y pasamos la auditoría sin observaciones.',
+    author: 'Gerente de Operaciones',
+    role: 'Empresa Logística',
+    image: cliente1Img,
+  },
+  {
+    quote:
+      'Su trabajo en terreno con los trabajadores redujo drásticamente los incidentes en planta durante el primer año.',
+    author: 'Jefa de Personas',
+    role: 'Agroindustria',
+    image: cliente2Img,
+  },
+  {
+    quote:
+      'Siempre responden rápido cuando tenemos una fiscalización o requerimiento de nuestra mutualidad.',
+    author: 'Administrador de Contrato',
+    role: 'Constructora',
+    image: cliente3Img,
+  },
+];
+
+// 6 tarjetas por mitad (los 3 testimonios repetidos 2 veces) para bucle fluido en pantallas anchas
+const halfCards = [...testimonials, ...testimonials];
+---
+
+<section id="testimonios" class="bg-surface-canvas py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Encabezado centrado -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+        Testimonios
+      </span>
+      <h2
+        data-word-reveal
+        class="font-serif mt-4 text-4xl font-normal leading-[1.1] tracking-tight text-slate-950 sm:text-5xl"
+      >
+        Lo que dicen <span class="italic text-brand-blue">nuestros clientes</span>
+      </h2>
+    </div>
+  </div>
+
+  <!-- Marquee infinito continuo con degradado lateral, contención CSS y pausa al pasar el cursor -->
+  <div class="mt-14 w-full overflow-hidden [contain:layout_paint] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]">
+    <div class="flex w-max animate-marquee-infinite hover:[animation-play-state:paused] motion-reduce:animate-none">
+      <!-- Primera mitad -->
+      <div class="flex shrink-0 gap-6 pr-6">
+        {halfCards.map((item, idx) => (
+          <article
+            aria-hidden={idx >= testimonials.length ? 'true' : undefined}
+            class="group relative flex w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 min-h-[420px] sm:aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300"
+          >
+            <Image
+              src={item.image}
+              alt={idx < testimonials.length ? `${item.author}, ${item.role}` : ''}
+              width={450}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 flex items-end justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base leading-relaxed text-white">
+                  “{item.quote}”
+                </p>
+                <div class="mt-4 border-t border-white/25 pt-3">
+                  <p class="text-sm sm:text-base font-semibold text-white">{item.author}</p>
+                  <p class="mt-0.5 text-sm text-slate-100">{item.role}</p>
+                </div>
+              </div>
+
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-brand-navy" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 7H6a4 4 0 0 0-4 4v6h6v-6H5a2 2 0 0 1 2-2h3V7zm12 0h-4a4 4 0 0 0-4 4v6h6v-6h-3a2 2 0 0 1 2-2h3V7z" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Segunda mitad idéntica (oculta para lectores de pantalla) -->
+      <div class="flex shrink-0 gap-6 pr-6" aria-hidden="true">
+        {halfCards.map((item) => (
+          <article class="group relative flex w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 min-h-[420px] sm:aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300">
+            <Image
+              src={item.image}
+              alt=""
+              width={450}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 flex items-end justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base leading-relaxed text-white">
+                  “{item.quote}”
+                </p>
+                <div class="mt-4 border-t border-white/25 pt-3">
+                  <p class="text-sm sm:text-base font-semibold text-white">{item.author}</p>
+                  <p class="mt-0.5 text-sm text-slate-100">{item.role}</p>
+                </div>
+              </div>
+
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-brand-navy" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 7H6a4 4 0 0 0-4 4v6h6v-6H5a2 2 0 0 1 2-2h3V7zm12 0h-4a4 4 0 0 0-4 4v6h6v-6h-3a2 2 0 0 1 2-2h3V7z" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
