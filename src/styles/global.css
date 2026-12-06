@@ -40,8 +40,14 @@
 }
 
 .animate-marquee-infinite {
-  animation: marquee-infinite 40s linear infinite;
-  will-change: transform;
+  animation: none;
+}
+
+@media (min-width: 768px) {
+  .animate-marquee-infinite {
+    animation: marquee-infinite 40s linear infinite;
+    will-change: transform;
+  }
 }
 
 /* Aparición suave de tarjetas */

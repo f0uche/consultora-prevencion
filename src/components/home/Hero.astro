@@ -39,7 +39,7 @@ const metrics = [
 ---
 
 <!-- Portada con imagen de fondo completa -->
-<section id="inicio" class="relative flex min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] w-full items-end overflow-hidden bg-slate-950 pt-32 pb-16 sm:pb-20">
+<section id="inicio" class="relative flex min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] w-full items-end overflow-hidden bg-slate-950">
   <Image
     src={heroImg}
     alt="Consultora de Prevención de Riesgos - Asesoría corporativa"
@@ -51,22 +51,22 @@ const metrics = [
     class="absolute inset-0 h-full w-full object-cover object-center"
   />
   <div
-    class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+    class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/55 to-slate-950/75 sm:bg-gradient-to-t sm:from-slate-950/90 sm:via-slate-950/45 sm:to-slate-950/20"
     aria-hidden="true"
   ></div>
 
-  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-28 pb-20 sm:py-32">
+    <div class="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
       <!-- Título serif editorial a la izquierda -->
       <div class="min-w-0 lg:col-span-7">
-        <h1 class="font-serif break-words text-5xl font-normal leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl">
-          Prevención de riesgos que protege a tu equipo y la continuidad de tu empresa
+        <h1 class="font-serif break-words text-[2.15rem] font-normal leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Prevención de riesgos que <span class="italic">protege a tu equipo</span> y la continuidad de tu empresa
         </h1>
       </div>
 
       <!-- Bajada y acciones a la derecha -->
       <div class="min-w-0 lg:col-span-5">
-        <p class="text-base sm:text-lg lg:text-[17px] leading-relaxed text-slate-100">
+        <p class="max-w-md text-base sm:text-lg leading-relaxed text-slate-100">
           Soluciones técnicas en Seguridad y Salud en el Trabajo para cumplir la normativa vigente y operar sin interrupciones en todo Chile.
         </p>
 
