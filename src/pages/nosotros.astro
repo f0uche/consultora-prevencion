@@ -3,24 +3,21 @@ import { Image } from 'astro:assets';
 import MainLayout from '../layouts/MainLayout.astro';
 import enfoque1Img from '../assets/images/enfoque-1.jpg';
 import cliente1Img from '../assets/images/cliente-1.jpg';
-import cliente2Img from '../assets/images/cliente-2.jpg';
 
 const teamMembers = [
   {
-    name: 'Rodrigo Valdivia',
-    role: 'Socio Fundador / Director Técnico',
-    registry: 'Ingeniero en Prevención de Riesgos · Registro SEREMI / SNS',
-    bio: 'Especialista en implementación DS 44, gestión de riesgos críticos y auditorías normativas para empresas de industria, construcción y logística.',
+    name: 'Nombre Integrante 1',
+    role: 'Ingeniero en Prevención de Riesgos',
+    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.',
     image: cliente1Img,
-    alt: 'Rodrigo Valdivia, Socio Fundador y Director Técnico',
+    alt: 'Nombre Integrante 1, Ingeniero en Prevención de Riesgos',
   },
   {
-    name: 'Camila Contreras',
-    role: 'Especialista en Prevención y Salud Ocupacional',
-    registry: 'Ingeniera en Prevención de Riesgos',
-    bio: 'Experta en protocolos MINSAL, matrices IPER, gestión con mutualidades y capacitación práctica en terreno para equipos operativos.',
-    image: cliente2Img,
-    alt: 'Camila Contreras, Especialista en Prevención y Salud Ocupacional',
+    name: 'Nombre Integrante 2',
+    role: 'Ingeniero en Prevención de Riesgos',
+    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    image: cliente1Img,
+    alt: 'Nombre Integrante 2, Ingeniero en Prevención de Riesgos',
   },
 ];
 ---
@@ -173,9 +170,6 @@ const teamMembers = [
             </h3>
             <p class="text-sm font-semibold text-blue-700 mt-1">
               {member.role}
-            </p>
-            <p class="text-xs text-slate-500 mt-1">
-              {member.registry}
             </p>
             <p class="text-sm text-slate-600 leading-relaxed mt-3">
               {member.bio}
