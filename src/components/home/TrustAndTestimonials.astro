@@ -28,7 +28,10 @@ const testimonials = [
   },
 ];
 
-// 6 tarjetas por mitad en escritorio (md+) para bucle continuo sin huecos
+// 3 bloques consecutivos en móvil (< 768px) para bucle táctil infinito real
+const mobileCards = [...testimonials, ...testimonials, ...testimonials];
+
+// 6 tarjetas por mitad en escritorio (md+) para marquee infinito continuo
 const halfCards = [...testimonials, ...testimonials];
 ---
 
@@ -48,26 +51,90 @@ const halfCards = [...testimonials, ...testimonials];
     </div>
   </div>
 
-  <!-- Móvil (< 768px): Scroll Snap táctil con 3 tarjetas originales · Escritorio (md+): Marquee infinito -->
-  <div class="mt-14 w-full md:overflow-hidden md:[contain:layout_paint] md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:motion-reduce:overflow-x-auto md:motion-reduce:[mask-image:none]">
+  <!-- Móvil (< 768px): Carrusel táctil con bucle infinito real (3 bloques consecutivos) -->
+  <div class="mt-14 w-full md:hidden">
     <div
-      id="testimonials-carousel"
-      class="flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:w-max md:overflow-visible md:snap-none md:gap-0 md:px-0 md:pb-0 animate-marquee-infinite md:hover:[animation-play-state:paused] motion-reduce:animate-none"
+      id="testimonials-mobile-carousel"
+      data-testimonials-count={testimonials.length}
+      class="flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
-      <!-- Primera mitad (las primeras 3 tarjetas visibles en móvil y escritorio; las 3 repetidas solo en md+) -->
-      <div class="flex shrink-0 gap-4 md:gap-6 md:pr-6">
+      {mobileCards.map((item, idx) => {
+        const isCenterBlock = idx >= testimonials.length && idx < testimonials.length * 2;
+        return (
+          <article
+            data-mobile-card={idx}
+            aria-hidden={!isCenterBlock ? 'true' : undefined}
+            class="group relative flex w-[86vw] shrink-0 snap-center min-h-[420px] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300"
+          >
+            <Image
+              src={item.image}
+              alt={isCenterBlock ? `${item.author}, ${item.role}` : ''}
+              width={450}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 flex items-end justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base leading-relaxed text-white">
+                  “{item.quote}”
+                </p>
+                <div class="mt-4 border-t border-white/25 pt-3">
+                  <p class="text-sm sm:text-base font-semibold text-white">{item.author}</p>
+                  <p class="mt-0.5 text-sm text-slate-100">{item.role}</p>
+                </div>
+              </div>
+
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-brand-navy" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 7H6a4 4 0 0 0-4 4v6h6v-6H5a2 2 0 0 1 2-2h3V7zm12 0h-4a4 4 0 0 0-4 4v6h6v-6h-3a2 2 0 0 1 2-2h3V7z" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Controles minimalistas: solo puntos indicadores -->
+    <div
+      class="flex md:hidden justify-center items-center gap-2 mt-6"
+      role="tablist"
+      aria-label="Seleccionar testimonio"
+    >
+      {testimonials.map((_, idx) => (
+        <button
+          type="button"
+          data-testimonial-dot={idx}
+          aria-label={`Ir al testimonio ${idx + 1}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class:list={[
+            'h-2 rounded-full transition-all duration-300 cursor-pointer',
+            idx === 0 ? 'w-6 bg-brand-blue' : 'w-2 bg-slate-300',
+          ]}
+        ></button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Escritorio (md+): Marquee infinito continuo intacto -->
+  <div class="hidden md:block mt-14 w-full overflow-hidden [contain:layout_paint] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]">
+    <div class="flex w-max animate-marquee-infinite hover:[animation-play-state:paused] motion-reduce:animate-none">
+      <!-- Primera mitad -->
+      <div class="flex shrink-0 gap-6 pr-6">
         {halfCards.map((item, idx) => {
           const isDuplicate = idx >= testimonials.length;
           return (
             <article
-              data-testimonial-card={!isDuplicate ? idx : undefined}
               aria-hidden={isDuplicate ? 'true' : undefined}
-              class:list={[
-                'group relative min-h-[420px] shrink-0 flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300',
-                isDuplicate
-                  ? 'hidden md:flex md:w-[360px] lg:w-[400px] md:aspect-[4/5]'
-                  : 'flex w-[86vw] snap-center md:snap-align-none md:w-[360px] lg:w-[400px] md:aspect-[4/5]',
-              ]}
+              class="group relative flex w-[360px] lg:w-[400px] shrink-0 min-h-[420px] aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300"
             >
               <Image
                 src={item.image}
@@ -106,10 +173,10 @@ const halfCards = [...testimonials, ...testimonials];
         })}
       </div>
 
-      <!-- Segunda mitad idéntica (solo escritorio md+, oculta en móvil y para lectores de pantalla) -->
-      <div class="hidden md:flex shrink-0 gap-6 pr-6" aria-hidden="true">
+      <!-- Segunda mitad idéntica (oculta para lectores de pantalla) -->
+      <div class="flex shrink-0 gap-6 pr-6" aria-hidden="true">
         {halfCards.map((item) => (
-          <article class="group relative flex md:w-[360px] lg:w-[400px] shrink-0 min-h-[420px] md:aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300">
+          <article class="group relative flex w-[360px] lg:w-[400px] shrink-0 min-h-[420px] aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-7 text-white transition-colors duration-300">
             <Image
               src={item.image}
               alt=""
@@ -147,88 +214,48 @@ const halfCards = [...testimonials, ...testimonials];
       </div>
     </div>
   </div>
-
-  <!-- Controles táctiles de carrusel solo en móvil -->
-  <div class="mt-6 flex md:hidden items-center justify-center gap-4 px-4">
-    <button
-      id="testimonials-prev"
-      type="button"
-      aria-label="Testimonio anterior"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 transition-colors duration-200 hover:border-brand-blue hover:text-brand-blue disabled:opacity-40 cursor-pointer"
-    >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m15 18-6-6 6-6" />
-      </svg>
-    </button>
-
-    <div class="flex items-center gap-2" role="tablist" aria-label="Seleccionar testimonio">
-      {testimonials.map((_, idx) => (
-        <button
-          type="button"
-          data-testimonial-dot={idx}
-          aria-label={`Ir al testimonio ${idx + 1}`}
-          aria-selected={idx === 0 ? 'true' : 'false'}
-          class:list={[
-            'h-2 rounded-full transition-all duration-300 cursor-pointer',
-            idx === 0 ? 'w-6 bg-brand-blue' : 'w-2 bg-slate-300',
-          ]}
-        ></button>
-      ))}
-    </div>
-
-    <button
-      id="testimonials-next"
-      type="button"
-      aria-label="Siguiente testimonio"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 transition-colors duration-200 hover:border-brand-blue hover:text-brand-blue disabled:opacity-40 cursor-pointer"
-    >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m9 18 6-6-6-6" />
-      </svg>
-    </button>
-  </div>
 </section>
 
 <script is:inline>
   (() => {
-    const carousel = document.getElementById('testimonials-carousel');
-    const prevBtn = document.getElementById('testimonials-prev');
-    const nextBtn = document.getElementById('testimonials-next');
+    const carousel = document.getElementById('testimonials-mobile-carousel');
     const dots = Array.from(document.querySelectorAll('[data-testimonial-dot]'));
-    const cards = Array.from(document.querySelectorAll('[data-testimonial-card]'));
+    const cards = Array.from(document.querySelectorAll('[data-mobile-card]'));
 
-    if (!carousel || !prevBtn || !nextBtn || dots.length === 0 || cards.length === 0) return;
+    if (!carousel || dots.length === 0 || cards.length === 0) return;
 
-    let activeIndex = 0;
+    const N = Number(carousel.getAttribute('data-testimonials-count') || dots.length);
+    if (!N || cards.length < N * 3) return;
+
+    let activeRealIndex = 0;
     let rafPending = false;
+    let scrollEndTimer = null;
+    let wasDesktop = window.innerWidth >= 768;
 
-    const updateControls = (index) => {
-      activeIndex = index;
+    const getCardScrollLeft = (card) =>
+      Math.max(0, card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2);
+
+    const updateDots = (realIndex) => {
+      activeRealIndex = realIndex;
       dots.forEach((dot, idx) => {
-        const isActive = idx === index;
+        const isActive = idx === realIndex;
         dot.setAttribute('aria-selected', String(isActive));
         dot.classList.toggle('w-6', isActive);
         dot.classList.toggle('bg-brand-blue', isActive);
         dot.classList.toggle('w-2', !isActive);
         dot.classList.toggle('bg-slate-300', !isActive);
       });
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === cards.length - 1;
     };
 
-    const scrollToCard = (index) => {
-      const clamped = Math.max(0, Math.min(index, cards.length - 1));
-      const card = cards[clamped];
+    const scrollToIndex = (index, behavior = 'instant') => {
+      const card = cards[index];
       if (!card) return;
-      const targetLeft = card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2;
-      carousel.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-      updateControls(clamped);
+      carousel.scrollTo({ left: getCardScrollLeft(card), behavior });
     };
 
-    const syncFromScroll = () => {
-      rafPending = false;
+    const getClosestIndex = () => {
       const center = carousel.scrollLeft + carousel.clientWidth / 2;
-      let closestIdx = 0;
+      let closestIdx = N;
       let minDist = Infinity;
 
       cards.forEach((card, idx) => {
@@ -240,27 +267,80 @@ const halfCards = [...testimonials, ...testimonials];
         }
       });
 
-      if (closestIdx !== activeIndex) {
-        updateControls(closestIdx);
+      return closestIdx;
+    };
+
+    const recenterIfNeeded = () => {
+      if (window.innerWidth >= 768) return;
+      const idx = getClosestIndex();
+      const realIndex = ((idx % N) + N) % N;
+      updateDots(realIndex);
+
+      if (idx < N || idx >= 2 * N) {
+        scrollToIndex(realIndex + N, 'instant');
       }
+    };
+
+    const syncDotsFromScroll = () => {
+      rafPending = false;
+      if (window.innerWidth >= 768) return;
+      const idx = getClosestIndex();
+      const realIndex = ((idx % N) + N) % N;
+      if (realIndex !== activeRealIndex) {
+        updateDots(realIndex);
+      }
+    };
+
+    const initMobilePosition = (realIndex = 0) => {
+      if (window.innerWidth >= 768) return;
+      scrollToIndex(realIndex + N, 'instant');
+      updateDots(realIndex);
     };
 
     carousel.addEventListener(
       'scroll',
       () => {
-        if (window.innerWidth >= 768 || rafPending) return;
-        rafPending = true;
-        requestAnimationFrame(syncFromScroll);
+        if (window.innerWidth >= 768) return;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(syncDotsFromScroll);
+        }
+        if (scrollEndTimer) clearTimeout(scrollEndTimer);
+        scrollEndTimer = setTimeout(recenterIfNeeded, 120);
       },
       { passive: true }
     );
 
-    prevBtn.addEventListener('click', () => scrollToCard(activeIndex - 1));
-    nextBtn.addEventListener('click', () => scrollToCard(activeIndex + 1));
-    dots.forEach((dot, idx) => {
-      dot.addEventListener('click', () => scrollToCard(idx));
+    if ('onscrollend' in window) {
+      carousel.addEventListener('scrollend', () => {
+        if (scrollEndTimer) {
+          clearTimeout(scrollEndTimer);
+          scrollEndTimer = null;
+        }
+        recenterIfNeeded();
+      });
+    }
+
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener('click', () => {
+        updateDots(dotIndex);
+        scrollToIndex(dotIndex + N, 'smooth');
+      });
     });
 
-    updateControls(0);
+    window.addEventListener(
+      'resize',
+      () => {
+        const isDesktop = window.innerWidth >= 768;
+        if (wasDesktop && !isDesktop) {
+          requestAnimationFrame(() => initMobilePosition(activeRealIndex));
+        }
+        wasDesktop = isDesktop;
+      },
+      { passive: true }
+    );
+
+    // Posición inicial instantánea en el primer testimonio del bloque central (índice N)
+    requestAnimationFrame(() => initMobilePosition(0));
   })();
 </script>
